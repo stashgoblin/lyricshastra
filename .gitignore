@@ -33,7 +33,12 @@ data/exports/
 # Graph cache
 *.graphml
 *.pkl
+*.gpickle
 graph_cache/
+
+# Logs
+logs/
+*.log
 
 # OS
 .DS_Store

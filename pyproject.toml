@@ -44,6 +44,9 @@ include = ["lyricshastra*"]
 [tool.pytest.ini_options]
 asyncio_mode = "auto"
 testpaths = ["tests"]
+markers = [
+    "slow: marks tests that download models or are computationally expensive",
+]
 
 [tool.coverage.run]
 source = ["lyricshastra"]

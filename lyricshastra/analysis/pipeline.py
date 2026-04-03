@@ -162,7 +162,7 @@ def analyze_corpus(db, *, force: bool = False, verbose: bool = True) -> dict:
                 upsert_analysis(db, analysis)
                 results["analyzed"].append(song_id)
                 if verbose:
-                    theme = analysis.themes.primary or "—"
+                    theme = analysis.themes.primary or "?"
                     scheme = analysis.structure.rhyme.scheme
                     richness = analysis.vocabulary.vocabulary_richness
                     print(
@@ -172,6 +172,7 @@ def analyze_corpus(db, *, force: bool = False, verbose: bool = True) -> dict:
         except Exception as e:
             results["errors"].append({"song_id": song_id, "error": str(e)})
             if verbose:
-                print(f"  [{processed}/{total}] ERROR: {song_id} — {e}")
+                err_msg = str(e).encode("ascii", errors="replace").decode("ascii")
+                print(f"  [{processed}/{total}] ERROR: {song_id} - {err_msg}")
 
     return results
